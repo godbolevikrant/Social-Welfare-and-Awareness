@@ -22,11 +22,33 @@ export const mine = async (req, res) =>
 
 export const getOne = async (req, res) => res.json(found(await Issue.findById(req.params.id)));
 
+
 export async function create(req, res) {
-  const data = pick(req.body, ['title', 'description', 'area', 'category']);
-  data.category ||= await classify(`${data.title} ${data.description}`);
-  res.status(201).json(await Issue.create({ ...data, user: req.user.id }));
+  const data = pick(req.body, [
+    'title',
+    'description',
+    'area',
+    'category'
+  ]);
+
+  // Automatically detect category using AI
+  data.category ||= await classify(
+    `${data.title} ${data.description}`
+  );
+
+  // Save uploaded image path
+  data.image = req.file
+    ? `/uploads/issues/${req.file.filename}`
+    : '';
+
+  const issue = await Issue.create({
+    ...data,
+    user: req.user.id
+  });
+
+  res.status(201).json(issue);
 }
+
 
 export const support = async (req, res) =>
   res.json(found(await mutate(Issue, req.params.id, { $addToSet: { supporters: req.user.id } })));

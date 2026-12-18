@@ -88,9 +88,10 @@ export default function Awareness() {
             )
           )}
         </Async>
+        </section>
 
         {/* Bottom CTA */}
-        <div className="bg-success-subtle rounded-4 p-4 p-md-5 text-center mt-5">
+        <div className="bg-success-subtle  p-4 p-md-5 text-center mt-5">
           <i className="bi bi-lightbulb text-success display-4"></i>
 
           <h3 className="fw-bold mt-3">
@@ -108,7 +109,7 @@ export default function Awareness() {
           </a>
         </div>
 
-      </section>
+      
     </>
   );
 }

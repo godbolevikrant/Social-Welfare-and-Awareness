@@ -7,18 +7,38 @@ export function Form({ button, onSend, children }) {
 
   async function submit(e) {
     e.preventDefault();
+
     const form = e.currentTarget;
+
     setBusy(true);
     setMsg({ text: '', ok: true });
 
     try {
-      await onSend(Object.fromEntries(new FormData(form)));
+      const formData = new FormData(form);
+      const data = {};
+
+      for (const [key, value] of formData.entries()) {
+        if (value instanceof File) {
+          if (value.size > 0) {
+            data[key] = value;
+          }
+        } else {
+          data[key] = value;
+        }
+      }
+
+      await onSend(data);
+
       form.reset();
-      setMsg({ text: 'Submitted successfully!', ok: true });
+      setMsg({
+        text: 'Submitted successfully!',
+        ok: true,
+      });
+
     } catch (err) {
       setMsg({
         text: err.message || 'Something went wrong. Please try again.',
-        ok: false
+        ok: false,
       });
     } finally {
       setBusy(false);
@@ -26,7 +46,7 @@ export function Form({ button, onSend, children }) {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} encType="multipart/form-data">
       {children}
 
       <button
@@ -50,7 +70,9 @@ export function Form({ button, onSend, children }) {
       {msg.text && (
         <div
           role="status"
-          className={`alert ${msg.ok ? 'alert-success' : 'alert-danger'} mt-3 mb-0 rounded-3`}
+          className={`alert ${
+            msg.ok ? 'alert-success' : 'alert-danger'
+          } mt-3 mb-0 rounded-3`}
         >
           {msg.text}
         </div>
@@ -75,7 +97,7 @@ export const Field = ({
     <Tag
       id={name}
       name={name}
-      className={`form-control ${Tag === 'textarea' ? '' : ''} rounded-3`}
+      className="form-control rounded-3"
       required
       maxLength={max}
       rows={rows}

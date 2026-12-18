@@ -66,9 +66,12 @@ export default function About() {
                 </div>
               </div>
             </div>
+            </div>
+        </div>
+            </section>
 
             {/* Call to action */}
-            <div className="bg-success text-white rounded-4 p-4 p-md-5 text-center">
+            <div className="bg-success text-white  p-4 p-md-5 text-center">
               <i className="bi bi-heart-fill fs-1 mb-3 d-block"></i>
               <h3 className="fw-bold">Be the voice of your neighbourhood.</h3>
               <p className="text-white-50 mb-4">
@@ -80,9 +83,8 @@ export default function About() {
               </Link>
             </div>
 
-          </div>
-        </div>
-      </section>
+          
+      
     </>
   );
 }

@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 
 export default function Footer() {
   return (
-    <footer className="bg-dark text-light mt-5 pt-5">
-      <div className="container">
+    <footer className="bg-dark text-light  pt-5">
+      <div className="container-fluid px-4 px-lg-5">
 
         <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 pb-4">
 

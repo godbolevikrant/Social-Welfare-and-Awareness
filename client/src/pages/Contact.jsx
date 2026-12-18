@@ -258,9 +258,9 @@ export default function Contact() {
 
           </div>
         </div>
-
+</section>
         {/* Bottom CTA */}
-        <div className="bg-success text-white rounded-4 p-4 p-md-5 text-center mt-5">
+        <div className="bg-success text-white  p-4 p-md-5 text-center mt-5">
           <i className="bi bi-people-fill fs-1 mb-3 d-block"></i>
           <h3 className="fw-bold">Together, we can make a difference.</h3>
           <p className="text-white-50 mb-4">
@@ -271,7 +271,7 @@ export default function Contact() {
           </a>
         </div>
 
-      </section>
+      
     </>
   );
 }

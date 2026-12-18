@@ -5,11 +5,39 @@ import { CATEGORY_ICONS } from '../lib/constants.js';
 import { formatDate } from '../lib/api.js';
 
 export default function IssueCard({ issue }) {
+  const imageUrl = issue.image || null;
+
   return (
     <Link
       to={`/issues/${issue._id}`}
-      className="card h-100 border-0 shadow-sm rounded-4 text-decoration-none text-dark"
+      className="card h-100 border-0 shadow-sm rounded-4 text-decoration-none text-dark overflow-hidden"
     >
+
+      {/* Issue image */}
+      {imageUrl ? (
+        <img
+          src={imageUrl}
+          alt={issue.title}
+          className="card-img-top"
+          style={{
+            height: '200px',
+            width: '100%',
+            objectFit: 'cover',
+          }}
+          onError={(e) => {
+            console.error('Image loading failed:', imageUrl);
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+      ) : (
+        <div
+          className="bg-light d-flex align-items-center justify-content-center"
+          style={{ height: '150px' }}
+        >
+          <i className="bi bi-image text-secondary display-4"></i>
+        </div>
+      )}
+
       <div className="card-body p-4 d-flex flex-column">
 
         {/* Status and category */}

@@ -229,24 +229,24 @@ export default function Home() {
       </section>
 
       {/* Call to Action */}
-      <section className="container py-5">
-        <div className="bg-success text-white rounded-4 p-4 p-md-5 text-center">
-          <i className="bi bi-megaphone display-3 mb-3 d-block"></i>
+      <section className="container-fluid px-0">
+  <div className="bg-success text-white  p-4 p-md-5 text-center">
+    <i className="bi bi-megaphone display-3 mb-3 d-block"></i>
 
-          <h2 className="display-6 fw-bold mb-3">
-            Change Starts With One Report.
-          </h2>
+    <h2 className="display-6 fw-bold mb-3">
+      Change Starts With One Report.
+    </h2>
 
-          <p className="fs-5 mb-4">
-            Don't wait for someone else to fix it. Be the change your
-            neighbourhood needs.
-          </p>
+    <p className="fs-5 mb-4">
+      Don't wait for someone else to fix it. Be the change your
+      neighbourhood needs.
+    </p>
 
-          <Link to="/report" className="btn btn-light btn-lg text-success fw-bold px-4">
-            Report an Issue <i className="bi bi-arrow-right ms-2"></i>
-          </Link>
-        </div>
-      </section>
+    <Link to="/report" className="btn btn-light btn-lg text-success fw-bold px-4">
+      Report an Issue <i className="bi bi-arrow-right ms-2"></i>
+    </Link>
+  </div>
+</section>
     </>
   );
 }

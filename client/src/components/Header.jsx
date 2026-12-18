@@ -9,6 +9,7 @@ export default function Header() {
   const [profileOpen, setProfileOpen] = useState(false);
 
   const links = [
+    ['/home', 'Home'],
     ['/issues', 'Issues'],
     ['/awareness', 'Awareness'],
     ['/events', 'Events'],
@@ -34,7 +35,7 @@ export default function Header() {
   return (
     <header className="bg-white shadow-sm sticky-top">
       <nav className="navbar navbar-expand-lg navbar-light py-3">
-        <div className="container">
+        <div className="container-fluid px-4 px-lg-5">
 
           {/* Brand */}
           <Link

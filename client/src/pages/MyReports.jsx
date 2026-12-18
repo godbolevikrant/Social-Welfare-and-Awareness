@@ -46,9 +46,9 @@ export default function MyReports() {
             )}
           </Async>
         </div>
-
+</section>
         {/* Bottom CTA */}
-        <div className="bg-success-subtle rounded-4 p-4 p-md-5 mt-5 text-center">
+        <div className="bg-success-subtle  p-4 p-md-5 mt-5 text-center">
           <i className="bi bi-people-fill text-success fs-1 mb-3 d-block"></i>
           <h4 className="fw-bold">See a problem in your neighbourhood?</h4>
           <p className="text-secondary mb-3">
@@ -59,7 +59,7 @@ export default function MyReports() {
           </Link>
         </div>
 
-      </section>
+      
     </>
   );
 }

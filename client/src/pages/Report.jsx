@@ -1,3 +1,5 @@
+
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { CATEGORIES } from '../lib/constants.js';
@@ -6,6 +8,26 @@ import { Form, Field } from '../components/Form.jsx';
 
 export default function Report() {
   const go = useNavigate();
+
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState('');
+
+  // Generate and clean up image preview
+  useEffect(() => {
+    if (!image) {
+      setPreview('');
+      return;
+    }
+
+    const url = URL.createObjectURL(image);
+    setPreview(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [image]);
+
+  const removeImage = () => {
+    setImage(null);
+  };
 
   return (
     <>
@@ -47,7 +69,15 @@ export default function Report() {
                 <Form
                   button="Submit report"
                   onSend={async (d) => {
-                    go(`/issues/${(await api('/issues', 'POST', d))._id}`);
+                    const formData = new FormData();
+
+                    Object.entries(d).forEach(([key, value]) => {
+                      formData.append(key, value);
+                    });
+
+                    const result = await api('/issues', 'POST', formData);
+
+                    go(`/issues/${result._id}`);
                   }}
                 >
                   <Field
@@ -62,17 +92,19 @@ export default function Report() {
                     placeholder="Street, area or nearby landmark"
                   />
 
+                  {/* Category */}
                   <div className="mb-4">
                     <label htmlFor="category" className="form-label fw-semibold">
                       Issue category
                     </label>
+
                     <select
                       id="category"
                       name="category"
                       className="form-select rounded-3"
                       defaultValue=""
                     >
-                      <option value="">Detect for me</option>
+                      <option value="">Let AI Decide</option>
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>{c}</option>
                       ))}
@@ -87,8 +119,78 @@ export default function Report() {
                     max={1000}
                     placeholder="Describe the issue..."
                   />
-                </Form>
 
+                  {/* Live image capture */}
+                  <div className="mb-4">
+                    <label className="form-label fw-semibold">
+                      <i className="bi bi-camera-fill text-success me-2"></i>
+                      Capture issue image
+                    </label>
+
+                    <p className="text-secondary small">
+                      Take a live photo of the issue or choose an existing image.
+                    </p>
+
+                    <label
+                      htmlFor="issueImage"
+                      className="border border-2 border-success border-dashed rounded-4 p-4 text-center d-block"
+                      style={{ cursor: 'pointer', background: '#f8fff9' }}
+                    >
+                      <i className="bi bi-camera display-5 text-success"></i>
+
+                      <h6 className="fw-bold mt-2 mb-1">
+                        Capture or Upload Image
+                      </h6>
+
+                      <span className="text-secondary small">
+                        JPG, PNG or other supported image formats
+                      </span>
+
+                      <input
+                        id="issueImage"
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        capture="environment"
+                        className="d-none"
+                        onChange={(e) => {
+                          setImage(e.target.files?.[0] || null);
+                        }}
+                      />
+                    </label>
+
+                    {/* Image preview */}
+                    {preview && (
+                      <div className="mt-3 position-relative">
+                        <img
+                          src={preview}
+                          alt="Issue preview"
+                          className="img-fluid rounded-4 shadow-sm"
+                          style={{
+                            width: '100%',
+                            maxHeight: '300px',
+                            objectFit: 'cover'
+                          }}
+                        />
+
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm rounded-circle position-absolute top-0 end-0 m-2"
+                          onClick={removeImage}
+                          aria-label="Remove image"
+                        >
+                          <i className="bi bi-trash"></i>
+                        </button>
+
+                        <p className="small text-success mt-2 mb-0">
+                          <i className="bi bi-check-circle-fill me-1"></i>
+                          Image selected successfully
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                </Form>
               </div>
             </div>
 
